@@ -14,6 +14,8 @@ function StudentDashboard() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [registering, setRegistering] = useState(false);
+  const [registrationFeedback, setRegistrationFeedback] = useState(null);
 
   // Logout
   const handleLogout = () => {
@@ -22,6 +24,59 @@ function StudentDashboard() {
     navigate("/login");
   };
 
+
+  //user story 3; register for event
+  const handleRegister = async (eventId) => {
+    if (registering) return;
+
+    setRegistering(true);
+    setRegistrationFeedback(null);
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/registrations",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${localStorage.getItem("token")}`
+          },
+
+          body: JSON.stringify({ eventId })
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setRegistrationFeedback({
+          eventId,
+          type: "error",
+          message: data.message || "Registration failed."
+        });
+        return;
+      }
+
+      setRegistrationFeedback({
+        eventId,
+        type: "success",
+        message: "Registration successful!"
+      });
+
+    } catch (error) {
+      setRegistrationFeedback({
+        eventId,
+        type: "error",
+        message: "Unable to confirm registration. Check My Events."
+      });
+
+    } finally {
+      setRegistering(false);
+    }
+  };
+
+  
   // Format event date
   const formatDate = (date) => {
     return new Date(date).toLocaleDateString("en-US", {
@@ -85,6 +140,13 @@ function StudentDashboard() {
         <h2>Welcome, {user?.firstName}!</h2>
 
         <p>Discover and explore upcoming campus events.</p>
+
+        <button
+          className="dashboard-nav-button"
+          onClick={() => navigate("/my-events")}
+        >
+          My Events
+        </button>
 
         <button
           className="logout-button"
@@ -209,7 +271,44 @@ function StudentDashboard() {
             <strong>Description:</strong>{" "}
             {selectedEvent.description}
           </p>
+ 
+          <button
+            disabled={
+              registering ||
+              (
+                registrationFeedback?.eventId === selectedEvent._id &&
+                registrationFeedback?.type === "success"
+              )
+            }
+            onClick={() => handleRegister(selectedEvent._id)}
+          >
+            {registering
+              ? "Registering..."
+              : registrationFeedback?.eventId === selectedEvent._id &&
+                registrationFeedback?.type === "success"
+                ? "Registered"
+                : "Register for Event"}
+          </button>
 
+          {registrationFeedback?.eventId === selectedEvent._id && (
+            <p
+              role="status"
+              className={
+                registrationFeedback.type === "success"
+                  ? "registration-success"
+                  : "registration-error"
+              }
+            >
+              {registrationFeedback.message}
+            </p>
+          )}
+
+          {registrationFeedback?.eventId === selectedEvent._id &&
+          registrationFeedback?.type === "success" && (
+            <button onClick={() => navigate("/my-events")}>
+              View My Events
+            </button>
+          )}
           <button onClick={() => setSelectedEvent(null)}>
             Close Details
           </button>

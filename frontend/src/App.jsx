@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
 import StudentDashboard from "./pages/StudentDashboard";
+import MyEvents from "./pages/MyEvents";
 import OrganizerDashboard from "./pages/OrganizerDashboard";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -22,6 +23,15 @@ function App() {
           element={
             <ProtectedRoute allowedRole="student">
               <StudentDashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/my-events"
+          element={
+            <ProtectedRoute allowedRole="student">
+              <MyEvents />
             </ProtectedRoute>
           }
         />

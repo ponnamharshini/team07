@@ -208,3 +208,65 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* navigation for registration and my events */
+
+.dashboard-nav-button {
+  padding: 11px 20px;
+  margin: 18px 10px 0 0;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-nav-button:hover {
+  background: #1d4ed8;
+}
+
+/*messages for succesfull registration*/
+
+.student-dashboard .registration-success {
+  color: #86efac;
+  background: #14532d;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+/*error messages*/
+
+.student-dashboard .registration-error {
+  color: #fca5a5;
+  background: #450a0a;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+/*cancel buttons*/
+
+.student-dashboard .cancel-registration-button {
+  background: #dc2626;
+  color: white;
+}
+
+.student-dashboard .cancel-registration-button:hover {
+  background: #b91c1c;
+}
+
+.event-details button {
+  margin-right: 10px;
+}
+
+/*no repeated requests! >;(*/
+
+.student-dashboard button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
