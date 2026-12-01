@@ -270,3 +270,54 @@
   cursor: not-allowed;
 }
 
+/* Organizer event management - US-06, US-07, US-08 */
+
+.organizer-form {
+  max-width: 600px;
+  margin: 20px auto 40px;
+  text-align: left;
+}
+
+.organizer-form fieldset {
+  border: none;
+  padding: 24px;
+  background: #1e293b;
+  border-radius: 10px;
+}
+
+.organizer-form label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.organizer-form input,
+.organizer-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background: #151923;
+  color: white;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.organizer-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.organizer-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
