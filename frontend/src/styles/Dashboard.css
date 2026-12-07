@@ -1,0 +1,323 @@
+
+/* Student Dashboard */
+.student-dashboard {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 45px 35px;
+  color: #f1f5f9;
+  background: #151923;
+}
+
+/* Dashboard heading */
+.dashboard-header {
+  text-align: center;
+  padding: 25px 15px 35px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #354052;
+}
+
+.dashboard-header h1 {
+  font-size: 38px;
+  margin: 0 0 12px;
+  color: #ffffff;
+}
+
+.dashboard-header h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+  color: #cbd5e1;
+}
+
+.dashboard-header p {
+  color: #94a3b8;
+  font-size: 16px;
+  margin: 0;
+}
+
+/* Events section */
+.events-section h2 {
+  text-align: center;
+  font-size: 26px;
+  margin-bottom: 25px;
+  color: #ffffff;
+}
+
+/* Search and category filters */
+.event-filters {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.event-filters input,
+.event-filters select {
+  padding: 12px 15px;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #222b3a;
+  color: #f1f5f9;
+  font-size: 14px;
+  outline: none;
+}
+
+.event-filters input {
+  width: 320px;
+}
+
+.event-filters select {
+  min-width: 170px;
+  cursor: pointer;
+}
+
+.event-filters input:focus,
+.event-filters select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+/* Event cards layout */
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* Individual event card */
+.event-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #354052;
+  border-radius: 12px;
+  background: #202938;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+  border-color: #60a5fa;
+}
+
+.event-card h3 {
+  color: #93c5fd;
+  font-size: 20px;
+  line-height: 1.4;
+  margin: 0 0 18px;
+}
+
+.event-card p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 5px 0;
+}
+
+.event-card p strong {
+  color: #f8fafc;
+}
+
+.event-card .event-description {
+  margin-top: 14px;
+  flex-grow: 1;
+}
+
+/* Buttons */
+.event-card button,
+.event-details button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  margin-top: 18px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.event-card button:hover,
+.event-details button:hover {
+  background: #1d4ed8;
+}
+
+/* Event details panel */
+.event-details {
+  max-width: 750px;
+  margin: 35px auto 0;
+  padding: 28px;
+  border: 1px solid #3b82f6;
+  border-radius: 12px;
+  background: #202938;
+}
+
+.event-details h2 {
+  color: #93c5fd;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.event-details h3 {
+  color: #ffffff;
+  font-size: 21px;
+}
+
+.event-details p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.event-details strong {
+  color: #ffffff;
+}
+
+/* Loading, error and empty messages */
+.dashboard-message {
+  text-align: center;
+  padding: 30px 15px;
+  color: #94a3b8;
+  font-size: 16px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .student-dashboard {
+    padding: 25px 16px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 29px;
+  }
+
+  .event-filters {
+    flex-direction: column;
+  }
+
+  .event-filters input,
+  .event-filters select {
+    width: 100%;
+  }
+
+  .event-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* navigation for registration and my events */
+
+.dashboard-nav-button {
+  padding: 11px 20px;
+  margin: 18px 10px 0 0;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-nav-button:hover {
+  background: #1d4ed8;
+}
+
+/*messages for succesfull registration*/
+
+.student-dashboard .registration-success {
+  color: #86efac;
+  background: #14532d;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+/*error messages*/
+
+.student-dashboard .registration-error {
+  color: #fca5a5;
+  background: #450a0a;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+/*cancel buttons*/
+
+.student-dashboard .cancel-registration-button {
+  background: #dc2626;
+  color: white;
+}
+
+.student-dashboard .cancel-registration-button:hover {
+  background: #b91c1c;
+}
+
+.event-details button {
+  margin-right: 10px;
+}
+
+/*no repeated requests! >;(*/
+
+.student-dashboard button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Organizer event management - US-06, US-07, US-08 */
+
+.organizer-form {
+  max-width: 600px;
+  margin: 20px auto 40px;
+  text-align: left;
+}
+
+.organizer-form fieldset {
+  border: none;
+  padding: 24px;
+  background: #1e293b;
+  border-radius: 10px;
+}
+
+.organizer-form label {
+  display: block;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.organizer-form input,
+.organizer-form textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  background: #151923;
+  color: white;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.organizer-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.organizer-form button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
