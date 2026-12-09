@@ -1,107 +1,541 @@
 # Campus Event Management System
 
-React + Vite frontend, Node.js + Express backend, and MongoDB Atlas database.
 
-## Features in this prototype
 
-- Student and organizer signup/login
-- Password hashing with Node.js `crypto.scrypt`
-- Signed bearer-token authentication
-- Browse upcoming events
-- Search by event name and filter by category
+A full-stack web application that helps university students discover, search, register for, and manage campus events. Organizers can create, edit, and delete events through a role-based dashboard.
+
+
+
+## 1. Technology Stack
+
+
+
+- **Frontend:** React 19, Vite, React Router
+
+- **Backend:** Node.js, Express.js
+
+- **Database:** MongoDB Atlas with Mongoose
+
+- **Authentication:** JSON Web Tokens (JWT)
+
+- **Password Security:** bcryptjs
+
+
+
+## 2. Features
+
+
+
+### Student Features
+
+- Student signup and login
+
+- Browse upcoming campus events
+
+- Search events by name
+
+- Filter events by category
+
 - View event details
-- Student event registration and cancellation
-- My Events (restricted to the signed-in student)
-- Organizer event creation, editing, and deletion
-- Organizers can manage only events they created
-- Duplicate registration prevention using a MongoDB unique index
-- Deleting an event also deletes its registrations
 
-## Database
+- Register for events
 
-The backend reuses the existing MongoDB database named `pa2` and the existing `users` collection. It creates two additional collections:
+- Cancel event registrations
 
-- `Events`
-- `Registrations`
+- View registered events under My Events
 
-Event documents contain `name`, `date`, `time`, `location`, `description`, `category`, and `organizer_id`.
-Registration documents contain `student_id`, `event_id`, and `registration_date`.
 
-The `organizer_id`, `student_id`, and `event_id` fields are MongoDB ObjectId references.
 
-## 1. Backend setup
+### Organizer Features
 
-Open a PowerShell terminal:
+- Organizer signup and login
 
-```powershell
-cd path\to\icsi418y-pa2\server
-npm install express cors mongodb dotenv
-```
+- Create campus events
 
-Copy `.env.example` to `.env` and replace the MongoDB connection string with your Atlas URI. Use a long random value for `SESSION_SECRET`.
+- Edit events created by the organizer
 
-Start the backend:
+- Delete events created by the organizer
 
-```powershell
-node server.js
-```
 
-Expected message:
+
+### General Features
+
+- Role-based access control
+
+- Password hashing
+
+- JWT-based authentication
+
+- Duplicate email registration prevention
+
+- Duplicate event registration prevention
+
+- Organizer ownership validation
+
+- Automatic deletion of registrations when an event is deleted
+
+
+
+## 3. Prerequisites
+
+
+
+Before running the application, install:
+
+
+
+- [Node.js](https://nodejs.org/) (compatible with the installed Vite version)
+
+- npm (included with Node.js)
+
+- A MongoDB Atlas account and database
+
+
+
+## 4. Project Structure
+
+
 
 ```text
-Connected to MongoDB database: pa2
-Campus Event Management API running at http://localhost:9000
+
+team07/
+
+├── backend/
+
+│   ├── middleware/
+
+│   ├── models/
+
+│   │   ├── Event.js
+
+│   │   ├── Registration.js
+
+│   │   └── User.js
+
+│   ├── routes/
+
+│   │   ├── authRoutes.js
+
+│   │   ├── eventRoutes.js
+
+│   │   └── registrationRoutes.js
+
+│   ├── .env
+
+│   ├── package.json
+
+│   └── server.js
+
+│
+
+├── frontend/
+
+│   ├── public/
+
+│   ├── src/
+
+│   │   ├── assets/
+
+│   │   ├── pages/
+
+│   │   ├── styles/
+
+│   │   ├── App.jsx
+
+│   │   ├── ProtectedRoute.jsx
+
+│   │   ├── main.jsx
+
+│   │   └── index.css
+
+│   ├── index.html
+
+│   ├── package.json
+
+│   └── vite.config.js
+
+│
+
+└── README.md
+
 ```
 
-## 2. Frontend setup
 
-Open a second PowerShell terminal:
 
-```powershell
-cd path\to\icsi418y-pa2\client
+## 5. Backend Setup
+
+
+
+Open a terminal in the project root and navigate to the backend:
+
+
+
+```bash
+
+cd backend
+
 npm install
-npm install react react-dom
-npm run dev
+
 ```
 
-Open the Vite URL, normally `http://localhost:5173`.
 
-## 3. Test the application
 
-1. Sign up as a Student using a unique username and email.
-2. Log in as that student.
-3. Sign up as an Organizer using a different username and email.
-4. Log in as the organizer and create an event. All event fields are required.
-5. Log out and log in as the student.
-6. Browse the event, search by its name, and filter by category.
-7. Open Details and register for the event.
-8. Try registering again. The API should reject the duplicate.
-9. Open My Events and verify that the event appears.
-10. Cancel the registration and verify that the event disappears from My Events.
-11. Log in as the organizer again, edit the event, and verify the updated details.
-12. Delete the event and verify that it no longer appears to students.
+### Environment Configuration
 
-## 4. Important implementation notes
 
-- New accounts require a role: Student or Organizer.
-- Existing PA2 accounts with the old `password` field can still log in. After a successful login, the backend migrates the password to a salted hash and defaults the role to Student.
-- Existing users who need organizer permissions should create a new Organizer account or have their role changed directly in MongoDB by the project team.
-- A token is stored in browser local storage and expires after 12 hours. Restarting the backend invalidates existing tokens.
-- This is a course prototype, not a production identity system. For production, use HTTPS, secure cookies, rate limiting, stronger session management, and administrative control over organizer account creation.
-- Maximum event capacity was identified as an unresolved team decision in the requirements. It is not enforced in this version.
-- Calendar view and event reminders remain stretch goals and are not included in this MVP implementation.
 
-## 5. Acceptance-criteria coverage to verify
+Create a `.env` file inside the `backend` folder.
 
-| Story | Feature | Prototype support |
+
+
+Add the following variables:
+
+
+
+```env
+
+MONGODB_URI=your_mongodb_atlas_connection_string
+
+JWT_SECRET=your_long_random_secret
+
+PORT=5000
+
+```
+
+
+
+Replace the placeholders with your own configuration.
+
+
+
+- `MONGODB_URI`: MongoDB Atlas connection string.
+
+- `JWT_SECRET`: A long, randomly generated secret used to sign authentication tokens.
+
+- `PORT`: Backend server port. Defaults to `5000` if omitted.
+
+
+
+**Important:** Never commit the actual `.env` file or share database credentials and authentication secrets.
+
+
+
+### Start the Backend
+
+
+
+From the `backend` directory, run:
+
+
+
+```bash
+
+node server.js
+
+```
+
+
+
+Expected output:
+
+
+
+```text
+
+Connected to MongoDB Atlas!
+
+Server running on http://localhost:5000
+
+```
+
+
+
+The backend API is available at:
+
+
+
+`http://localhost:5000`
+
+
+
+## 6. Frontend Setup
+
+
+
+Open a second terminal and navigate to the frontend directory:
+
+
+
+```bash
+
+cd frontend
+
+npm install
+
+```
+
+
+
+### Start the Frontend
+
+
+
+Run:
+
+
+
+```bash
+
+npm run dev
+
+```
+
+
+
+Vite will display the local development URL. By default, open:
+
+
+
+`http://localhost:5173`
+
+
+
+Keep both the frontend and backend terminals running while using the application.
+
+
+
+## 7. Database Configuration
+
+
+
+The application uses MongoDB Atlas.
+
+
+
+The backend uses Mongoose models for:
+
+
+
+### Users
+
+Stores student and organizer account information, including:
+
+- First name
+
+- Last name
+
+- Email
+
+- Hashed password
+
+- Role
+
+
+
+### Events
+
+Stores campus event information, including:
+
+- Event name
+
+- Date
+
+- Time
+
+- Location
+
+- Description
+
+- Category
+
+- Organizer reference
+
+
+
+### Registrations
+
+Stores event registration information, including:
+
+- Student reference
+
+- Event reference
+
+- Registration date
+
+
+
+MongoDB ObjectId references are used to connect users, events, and registrations.
+
+
+
+The database and collections are initialized through the backend application as needed.
+
+
+
+## 8. User Roles and Sample Data
+
+
+
+The application supports two roles:
+
+
+
+| Role | Permissions |
+
+|---|---|
+
+| Student | Browse, search, filter, view, register for, and cancel events; access My Events |
+
+| Organizer | Create, edit, and delete events they own |
+
+
+
+### Sample Student Account
+
+
+
+Create a student account through the signup page using:
+
+
+
+```text
+
+First Name: Alex
+
+Last Name: Student
+
+Email: alex.student@example.com
+
+Password: Student@123
+
+Role: Student
+
+```
+
+
+
+### Sample Organizer Account
+
+
+
+Create a separate organizer account using:
+
+
+
+```text
+
+First Name: Taylor
+
+Last Name: Organizer
+
+Email: taylor.organizer@example.com
+
+Password: Organizer@123
+
+Role: Organizer
+
+```
+
+
+
+These are example values. Create the accounts through the application's signup form before testing. They are not preloaded database accounts.
+
+
+
+## 9. Testing the Core Application Workflow
+
+
+
+### Student Workflow
+
+
+
+1. Open the application.
+
+2. Sign up with a unique email and select Student.
+
+3. Log in using the registered credentials.
+
+4. Browse upcoming campus events.
+
+5. Search for an event by name.
+
+6. Filter events by category.
+
+7. Select View Details to see complete event information.
+
+8. Register for an event.
+
+9. Open My Events to verify the registration.
+
+10. Cancel the registration and verify that the event is removed from My Events.
+
+
+
+### Organizer Workflow
+
+
+
+1. Sign up with a unique email and select Organizer.
+
+2. Log in using the organizer credentials.
+
+3. Create an event by entering all required event information.
+
+4. Edit an event created by that organizer.
+
+5. Verify that the updated event information is displayed.
+
+6. Delete the event and verify that it is removed.
+
+
+
+## 10. Acceptance Criteria Coverage
+
+
+
+| User Story | Feature | Expected Functionality |
+
 |---|---|---|
-| US-01 | Signup and login | Student/Organizer accounts, validation, duplicate check, login |
-| US-02 | Browse/search/filter | Upcoming event list, name search, category filter, details |
-| US-03 | Register | Authenticated students; duplicate registration rejected |
-| US-04 | Cancel | Student can cancel their own registration |
-| US-05 | My Events | Only the current student's registrations are returned |
-| US-06 | Create events | Authenticated organizers create events with required fields |
-| US-07 | Edit events | Organizer ownership is checked by the backend |
-| US-08 | Delete events | Confirmation in UI; owned event and its registrations deleted |
 
-Do not mark a story Complete in the prototype report until the corresponding behavior has been run and verified.
+| US-01 | Signup and Login | Account creation, validation, duplicate email prevention, and authentication |
+
+| US-02 | Discover, Search, and Filter Events | Upcoming events, event-name search, category filtering, and event details |
+
+| US-03 | Event Registration | Students can register for events; duplicate registrations are prevented |
+
+| US-04 | Cancel Registration | Students can cancel their own registrations |
+
+| US-05 | My Events | Students can view their registered events |
+
+| US-06 | Create Events | Organizers can create events with required information |
+
+| US-07 | Edit Events | Organizers can edit events they own |
+
+| US-08 | Delete Events | Organizers can delete events they own |
+
+
+
+## 11. Important Notes
+
+
+
+- Signup supports Student and Organizer roles.
+
+- Email addresses must be unique.
+
+- Passwords are hashed before being stored in the database.
+
+- JWT authentication tokens expire after 24 hours.
+
+- Protected routes restrict access based on the authenticated user's role.
+
+- Organizers can manage only events they created.
+
+- Event capacity enforcement is not included in this prototype.
+
+- Calendar view and event reminders are stretch goals and are not included in the MVP.
+
+
+
+This application was developed as a university software engineering course project. ‎
